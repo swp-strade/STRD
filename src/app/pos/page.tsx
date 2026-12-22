@@ -1,9 +1,9 @@
-import { getSession } from "@/lib/session";
+import {requirePagePermission} from "@/lib/page-permissions";import { getSession } from "@/lib/session";
 import { redirect } from "next/navigation";
 import { db } from "@/lib/db";
 import PosTerminal from "@/components/pos-terminal";
 export default async function PosPage(){
- const session=await getSession();if(!session)redirect("/login");
+ const session=await requirePagePermission("pos");
  const [products,warehouses,tenant]=await Promise.all([
   db.product.findMany({where:{tenantId:session.tenantId,active:true,usage:{in:["SALE","BOTH"]}},select:{id:true,name:true,code:true,barcode:true,unit:true,salePrice:true},orderBy:{name:"asc"},take:500}),
   db.warehouse.findMany({where:{tenantId:session.tenantId,active:true},select:{id:true,name:true},orderBy:{name:"asc"}}),
