@@ -69,6 +69,8 @@ model Tenant {
   purchases Purchase[]
   purchaseRequests PurchaseRequest[]
   journalEntries JournalEntry[]
+  accountingRules AccountingRule[]
+  financialMovements FinancialMovement[]
   @@index([createdAt])
 }
 model User {
@@ -211,6 +213,8 @@ model Account {
   nature AccountNature
   statement AccountStatement
   journalLines JournalLine[]
+  accountingRuleLines AccountingRuleLine[]
+  financialMovementLines FinancialMovementLine[]
   @@unique([tenantId, code])
 }
 model Contact {
@@ -260,5 +264,72 @@ model JournalLine {
   description String?
   debit Decimal @default(0) @db.Decimal(14,2)
   credit Decimal @default(0) @db.Decimal(14,2)
+  @@index([accountId])
+}
+
+
+model AccountingRule {
+  id String @id @default(cuid())
+  tenantId String
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  key String
+  name String
+  screenName String
+  active Boolean @default(true)
+  lines AccountingRuleLine[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@unique([tenantId, key])
+  @@index([tenantId, active])
+}
+
+model AccountingRuleLine {
+  id String @id @default(cuid())
+  ruleId String
+  rule AccountingRule @relation(fields: [ruleId], references: [id], onDelete: Cascade)
+  accountId String
+  account Account @relation(fields: [accountId], references: [id], onDelete: Restrict)
+  sourceKey String
+  nature AccountNature
+  description String?
+  sortOrder Int @default(0)
+  active Boolean @default(true)
+  @@index([ruleId, active, sortOrder])
+  @@index([accountId])
+}
+
+model FinancialMovement {
+  id String @id @default(cuid())
+  tenantId String
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  movementDate DateTime @db.Date
+  movementName String
+  movementNumber String
+  description String
+  dueDate DateTime? @db.Date
+  checkNumber String?
+  userId String
+  journalEntryId String?
+  sourceType String?
+  sourceId String?
+  createdAt DateTime @default(now())
+  lines FinancialMovementLine[]
+  @@unique([tenantId, movementNumber, movementName])
+  @@index([tenantId, movementDate])
+  @@index([tenantId, sourceType, sourceId])
+}
+
+model FinancialMovementLine {
+  id String @id @default(cuid())
+  movementId String
+  movement FinancialMovement @relation(fields: [movementId], references: [id], onDelete: Cascade)
+  accountId String
+  account Account @relation(fields: [accountId], references: [id], onDelete: Restrict)
+  accountCode String
+  accountName String
+  debit Decimal @default(0) @db.Decimal(14,2)
+  credit Decimal @default(0) @db.Decimal(14,2)
+  description String?
+  @@index([movementId])
   @@index([accountId])
 }
