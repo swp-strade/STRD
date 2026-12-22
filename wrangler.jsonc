@@ -3,7 +3,7 @@
   "name": "strd",
   "main": ".open-next/worker.js",
   "compatibility_date": "2026-12-22",
-  "compatibility_flags": ["nodejs_compat", "nodejs_compat_populate_process_env"],
+  "compatibility_flags": ["nodejs_compat", "nodejs_compat_populate_process_env", "no_handle_cross_request_promise_resolution"],
   "upload_source_maps": true,
   "assets": {
     "directory": ".open-next/assets",
