@@ -19,6 +19,8 @@ jobs:
       NEXT_TELEMETRY_DISABLED: "1"
     steps:
       - uses: actions/checkout@v4
+      - name: Verify POS barcode flow files
+        run: test -f src/app/pos/barcode/page.tsx && test -f src/app/pos/touch/page.tsx && test -f src/app/api/pos/barcode-products/route.ts
       - uses: actions/setup-node@v4
         with:
           node-version: 22
