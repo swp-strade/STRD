@@ -51,7 +51,8 @@ enum CashAccountType {
 enum CashDirection {
   RECEIPT
   PAYMENT
-}\nenum PaymentStatus {
+}
+enum PaymentStatus {
   UNPAID
   PARTIAL
   PAID
@@ -167,6 +168,8 @@ model Sale {
   industrialProfitAmount Decimal @default(0) @db.Decimal(14,2)
   total Decimal @db.Decimal(14,2)
   createdBy String
+  contactId String?
+  contact Contact? @relation(fields: [contactId], references: [id], onDelete: SetNull)
   createdAt DateTime @default(now())
   lines SaleLine[]
   @@unique([tenantId, number])
@@ -192,6 +195,8 @@ model Purchase {
   subtotal Decimal @db.Decimal(14,2)
   total Decimal @db.Decimal(14,2)
   createdBy String
+  contactId String?
+  contact Contact? @relation(fields: [contactId], references: [id], onDelete: SetNull)
   createdAt DateTime @default(now())
   lines PurchaseLine[]
   @@unique([tenantId, number])
@@ -246,6 +251,8 @@ model Contact {
   contactType ContactType @default(BOTH)
   active Boolean @default(true)
   cashTransactions CashTransaction[]
+  sales Sale[]
+  purchases Purchase[]
   @@unique([tenantId, code])
   @@index([tenantId, name])
 }
