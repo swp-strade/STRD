@@ -1,7 +1,6 @@
 import { PrismaNeon } from "@prisma/adapter-neon";
 import { PrismaClient } from "@prisma/client";
-
-const globalForPrisma = globalThis as unknown as { prisma?: PrismaClient };
+import { cache } from "react";
 
 function createPrismaClient() {
   const connectionString = process.env.DATABASE_URL;
@@ -16,18 +15,18 @@ function createPrismaClient() {
   });
 }
 
-// Do not create the Neon connection while Next.js is importing route modules
-// to collect build-time page/API metadata. Initialize it on first request use.
-function getPrismaClient() {
-  if (!globalForPrisma.prisma) {
-    globalForPrisma.prisma = createPrismaClient();
-  }
-  return globalForPrisma.prisma;
-}
+// Cloudflare Workers isolate requests. A Neon adapter/client must never be
+// shared globally between different requests because its underlying I/O
+// objects belong to the request that created them. React cache scopes this
+// client to the current server request while allowing reuse within that
+// request (including multiple queries and transactions).
+export const getDb = cache(createPrismaClient);
 
+// Preserve existing db.model.* call sites while resolving the client lazily,
+// so importing route modules remains safe during Next.js build-time collection.
 export const db = new Proxy({} as PrismaClient, {
   get(_target, property) {
-    const client = getPrismaClient();
+    const client = getDb();
     const value = Reflect.get(client, property, client);
     return typeof value === "function" ? value.bind(client) : value;
   },
