@@ -1,4 +1,4 @@
-import {requirePagePermission} from "@/lib/page-permissions";import { getSession } from "@/lib/session";
+import {requirePagePermission} from "@/lib/page-permissions";import {requirePagePermission} from "@/lib/page-permissions";import { getSession } from "@/lib/session";
 import { redirect } from "next/navigation";
 import { db } from "@/lib/db";
 import PosTerminal from "@/components/pos-terminal";
