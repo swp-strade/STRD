@@ -49,7 +49,15 @@ export async function POST(request: Request) {
     });
     await tx.accountingRuleLine.deleteMany({ where: { ruleId: rule.id } });
     await tx.accountingRuleLine.createMany({ data: input.lines.map(line => ({ ...line, ruleId: rule.id })) });
-    return tx.accountingRule.findUnique({ where: { id: rule.id }, include: { lines: { include: { account: { select: { id: true, code: true, name: true, nature: true } } }, orderBy: { sortOrder: "asc" } } });
+    return tx.accountingRule.findUnique({
+      where: { id: rule.id },
+      include: {
+        lines: {
+          include: { account: { select: { id: true, code: true, name: true, nature: true } } },
+          orderBy: { sortOrder: "asc" },
+        },
+      },
+    });
   });
   await db.auditLog.create({ data: { tenantId: auth.user.tenantId, userId: auth.user.id, action: "UPSERT", entity: "ACCOUNTING_RULE", entityId: result?.id, metadata: { key: input.key, lines: input.lines.length } } });
   return NextResponse.json({ data: result });
