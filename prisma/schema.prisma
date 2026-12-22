@@ -86,6 +86,8 @@ model Tenant {
   financialMovements FinancialMovement[]
   cashAccounts CashAccount[]
   cashTransactions CashTransaction[]
+  saleReturns SaleReturn[]
+  purchaseReturns PurchaseReturn[]
   @@index([createdAt])
 }
 model User {
@@ -119,6 +121,8 @@ model Product {
   createdAt DateTime @default(now())
   saleLines SaleLine[]
   purchaseLines PurchaseLine[]
+  saleReturnLines SaleReturnLine[]
+  purchaseReturnLines PurchaseReturnLine[]
   @@unique([tenantId, code])
   @@unique([tenantId, barcode])
   @@index([tenantId, name])
@@ -172,6 +176,7 @@ model Sale {
   contact Contact? @relation(fields: [contactId], references: [id], onDelete: SetNull)
   createdAt DateTime @default(now())
   lines SaleLine[]
+  returns SaleReturn[]
   @@unique([tenantId, number])
   @@index([tenantId, createdAt])
 }
@@ -199,6 +204,7 @@ model Purchase {
   contact Contact? @relation(fields: [contactId], references: [id], onDelete: SetNull)
   createdAt DateTime @default(now())
   lines PurchaseLine[]
+  returns PurchaseReturn[]
   @@unique([tenantId, number])
 }
 model PurchaseLine {
@@ -254,6 +260,8 @@ model Contact {
   cashTransactions CashTransaction[]
   sales Sale[]
   purchases Purchase[]
+  saleReturns SaleReturn[]
+  purchaseReturns PurchaseReturn[]
   @@unique([tenantId, code])
   @@index([tenantId, name])
 }
@@ -411,4 +419,68 @@ model CashTransaction {
   @@unique([tenantId, movementNumber])
   @@index([tenantId, movementDate])
   @@index([cashAccountId, movementDate])
+}
+
+
+model SaleReturn {
+  id String @id @default(cuid())
+  tenantId String
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  saleId String
+  sale Sale @relation(fields: [saleId], references: [id], onDelete: Restrict)
+  contactId String?
+  contact Contact? @relation(fields: [contactId], references: [id], onDelete: SetNull)
+  warehouseId String
+  number String
+  subtotal Decimal @db.Decimal(14,2)
+  total Decimal @db.Decimal(14,2)
+  createdBy String
+  createdAt DateTime @default(now())
+  lines SaleReturnLine[]
+  @@unique([tenantId, number])
+  @@index([tenantId, createdAt])
+}
+
+model SaleReturnLine {
+  id String @id @default(cuid())
+  returnId String
+  saleReturn SaleReturn @relation(fields: [returnId], references: [id], onDelete: Cascade)
+  productId String
+  product Product @relation(fields: [productId], references: [id], onDelete: Restrict)
+  quantity Decimal @db.Decimal(16,3)
+  unitPrice Decimal @db.Decimal(14,2)
+  lineTotal Decimal @db.Decimal(14,2)
+  unitCost Decimal @default(0) @db.Decimal(14,4)
+  @@index([productId])
+}
+
+model PurchaseReturn {
+  id String @id @default(cuid())
+  tenantId String
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  purchaseId String
+  purchase Purchase @relation(fields: [purchaseId], references: [id], onDelete: Restrict)
+  contactId String?
+  contact Contact? @relation(fields: [contactId], references: [id], onDelete: SetNull)
+  warehouseId String
+  number String
+  subtotal Decimal @db.Decimal(14,2)
+  total Decimal @db.Decimal(14,2)
+  createdBy String
+  createdAt DateTime @default(now())
+  lines PurchaseReturnLine[]
+  @@unique([tenantId, number])
+  @@index([tenantId, createdAt])
+}
+
+model PurchaseReturnLine {
+  id String @id @default(cuid())
+  returnId String
+  purchaseReturn PurchaseReturn @relation(fields: [returnId], references: [id], onDelete: Cascade)
+  productId String
+  product Product @relation(fields: [productId], references: [id], onDelete: Restrict)
+  quantity Decimal @db.Decimal(16,3)
+  unitPrice Decimal @db.Decimal(14,2)
+  lineTotal Decimal @db.Decimal(14,2)
+  @@index([productId])
 }
