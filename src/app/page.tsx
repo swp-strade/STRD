@@ -9,7 +9,7 @@ const mainActions = [
   { href: "/purchases", no: "03", title: "الشراء", desc: "فاتورة شراء وإضافة الأصناف للمخزون", icon: "＋", tone: "blue" },
   { href: "/journals", no: "04", title: "القيود", desc: "قيود اليومية والحسابات المدينة والدائنة", icon: "≡", tone: "violet" },
   { href: "/definitions", no: "05", title: "التعريفات", desc: "الشركة والموظفون والأصناف والمخازن والحسابات", icon: "▤", tone: "slate" },
-  { href: "/settings", no: "06", title: "الضبط", desc: "إعدادات النظام والضرائب والصلاحيات والربط", icon: "⚙", tone: "amber" },
+  { href: "/control", no: "06", title: "الضبط", desc: "إعدادات النظام والضرائب والصلاحيات والربط", icon: "⚙", tone: "amber" },
   { href: "/reports", no: "07", title: "التقارير", desc: "المخزون والمبيعات والتكلفة والربحية", icon: "▥", tone: "green" },
   { href: "/purchase-requests", no: "08", title: "طلب الشراء", desc: "تجميع الأصناف المطلوبة والكميات والتصدير", icon: "⇧", tone: "rose" },
 ];
