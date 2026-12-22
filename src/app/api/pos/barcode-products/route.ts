@@ -14,6 +14,7 @@ export async function POST(request:Request){
    const parsed=attachSchema.safeParse(body);if(!parsed.success)return NextResponse.json({error:"INVALID_INPUT",details:parsed.error.flatten()},{status:400});
    const product=await db.product.findFirst({where:{id:parsed.data.productId,tenantId:auth.user.tenantId,active:true,usage:{in:["SALE","BOTH"]}}});
    if(!product)return NextResponse.json({error:"SALE_PRODUCT_NOT_FOUND"},{status:404});
+   if(product.barcode&&product.barcode!==parsed.data.barcode)return NextResponse.json({error:"PRODUCT_ALREADY_HAS_BARCODE"},{status:409});
    const updated=await db.product.update({where:{id:product.id},data:{barcode:parsed.data.barcode}});
    await db.auditLog.create({data:{tenantId:auth.user.tenantId,userId:auth.user.id,action:"ASSIGN_BARCODE",entity:"PRODUCT",entityId:updated.id,metadata:{barcode:parsed.data.barcode}}});
    return NextResponse.json({data:updated});
