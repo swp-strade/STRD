@@ -108,3 +108,63 @@ main.min-h-screen table thead{background:linear-gradient(90deg,#edf3fc,#f5f2ff)}
 main.min-h-screen tbody tr:hover{background:#f6f9ff}
 main.min-h-screen input:focus,main.min-h-screen select:focus,main.min-h-screen textarea:focus{border-color:#4f83df;box-shadow:0 0 0 3px rgba(59,130,246,.12);outline:none}
 @media(min-width:1024px){main.min-h-screen .max-w-7xl{max-width:1540px}}
+
+
+/* SWP ERP compact professional controls */
+.swp-action{
+  min-height:104px;
+  padding:10px 12px;
+  border-radius:11px;
+  box-shadow:0 2px 8px rgba(18,38,70,.045);
+}
+.swp-action:hover{transform:translateY(-1px);box-shadow:0 6px 14px rgba(18,38,70,.09)}
+.swp-action-icon{width:30px;height:30px;border-radius:9px;font-size:16px}
+.swp-action h3{font-size:13px;line-height:1.35}
+.swp-action p{font-size:10px;line-height:1.4;min-height:0;margin-top:2px}
+.swp-action-footer{margin-top:6px;padding-top:5px;font-size:10px}
+.swp-action-footer span:last-child{font-size:13px}
+.swp-dashboard section{padding-top:10px!important;padding-bottom:12px!important}
+.swp-dashboard section>div:first-child{margin-bottom:8px!important}
+.swp-dashboard .grid{gap:7px}
+.swp-stat{min-height:58px;padding:8px 10px;border-radius:9px;gap:3px}
+.swp-stat span{font-size:10px}
+.swp-stat strong{font-size:16px}
+.swp-dashboard-header .mx-auto{padding-top:9px;padding-bottom:9px}
+.swp-logo{width:34px;height:34px;border-radius:9px;font-size:12px}
+.swp-dashboard h1{font-size:21px!important}
+.swp-dashboard h2{font-size:14px!important}
+.swp-dashboard .rounded-full{padding:5px 9px!important}
+main.min-h-screen button,.swp-nav-button{
+  min-height:27px;
+  border-radius:6px;
+  padding:3px 8px;
+  font-size:11px;
+  line-height:1.25;
+  box-shadow:0 1px 3px rgba(20,38,61,.06);
+}
+main.min-h-screen button[class*=rounded-lg]{min-height:27px}
+main.min-h-screen input:not([type=checkbox]):not([type=radio]),
+main.min-h-screen select,main.min-h-screen textarea{
+  min-height:29px;padding:4px 7px;font-size:11px;border-radius:6px
+}
+main.min-h-screen th,main.min-h-screen td{padding:5px 7px}
+main.min-h-screen .p-7{padding:11px}
+main.min-h-screen .p-6{padding:10px}
+main.min-h-screen .p-5{padding:9px}
+main.min-h-screen .p-4{padding:8px}
+main.min-h-screen .gap-5{gap:8px}
+main.min-h-screen .gap-4{gap:7px}
+main.min-h-screen .gap-3{gap:6px}
+main.min-h-screen .mb-6{margin-bottom:9px}
+main.min-h-screen .mb-5{margin-bottom:8px}
+main.min-h-screen .mb-4{margin-bottom:7px}
+main.min-h-screen header{margin-bottom:9px!important}
+@media(max-width:640px){
+ .swp-action{min-height:92px;padding:8px}
+ .swp-action-icon{width:27px;height:27px;font-size:14px}
+ .swp-action h3{font-size:12px}
+ .swp-action p{font-size:9px}
+}
+/* Keep touch POS targets comfortably tappable */
+[data-pos-mode="touch"] button,.pos-touch button{min-height:40px;padding:7px 10px;font-size:12px}
+@media print{.swp-action{box-shadow:none}}
