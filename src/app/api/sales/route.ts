@@ -5,7 +5,7 @@ import { db } from "@/lib/db";
 import { requireTenant } from "@/lib/tenant";
 const schema=z.object({warehouseId:z.string().min(1),discount:z.number().nonnegative(),vatRate:z.number().nonnegative().max(100),industrialProfitRate:z.number().nonnegative().max(100),lines:z.array(z.object({productId:z.string(),quantity:z.number().positive(),unitPrice:z.number().nonnegative()})).min(1).max(300)});
 export async function POST(request:Request){
- const auth=await requireTenant();if("error" in auth)return auth.error;
+ const auth=await requireTenant("pos");if("error" in auth)return auth.error;
  const parsed=schema.safeParse(await request.json());if(!parsed.success)return NextResponse.json({error:"INVALID_INPUT",details:parsed.error.flatten()},{status:400});
  const input=parsed.data;const tenantId=auth.user.tenantId;
  try{
