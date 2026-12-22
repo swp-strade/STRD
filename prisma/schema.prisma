@@ -66,6 +66,7 @@ model Tenant {
   sales Sale[]
   purchases Purchase[]
   purchaseRequests PurchaseRequest[]
+  journalEntries JournalEntry[]
   @@index([createdAt])
 }
 model User {
@@ -206,6 +207,7 @@ model Account {
   parentCode String?
   nature AccountNature
   statement AccountStatement
+  journalLines JournalLine[]
   @@unique([tenantId, code])
 }
 model Contact {
@@ -227,4 +229,33 @@ model AuditLog {
   metadata Json?
   createdAt DateTime @default(now())
   @@index([tenantId, createdAt])
+}
+
+model JournalEntry {
+  id String @id @default(cuid())
+  tenantId String
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  number String
+  entryDate DateTime @default(now())
+  description String
+  sourceType String?
+  sourceId String?
+  posted Boolean @default(true)
+  createdBy String
+  createdAt DateTime @default(now())
+  lines JournalLine[]
+  @@unique([tenantId, number])
+  @@index([tenantId, entryDate])
+}
+
+model JournalLine {
+  id String @id @default(cuid())
+  journalEntryId String
+  journalEntry JournalEntry @relation(fields: [journalEntryId], references: [id], onDelete: Cascade)
+  accountId String
+  account Account @relation(fields: [accountId], references: [id], onDelete: Restrict)
+  description String?
+  debit Decimal @default(0) @db.Decimal(14,2)
+  credit Decimal @default(0) @db.Decimal(14,2)
+  @@index([accountId])
 }
