@@ -39,7 +39,19 @@ enum MovementType {
   ADJUSTMENT
   TRANSFER
 }
-enum ContactType {\n  CUSTOMER\n  SUPPLIER\n  BOTH\n}\nenum CashAccountType {\n  CASH\n  BANK\n}\nenum CashDirection {\n  RECEIPT\n  PAYMENT\n}\nenum PaymentStatus {
+enum ContactType {
+  CUSTOMER
+  SUPPLIER
+  BOTH
+}
+enum CashAccountType {
+  CASH
+  BANK
+}
+enum CashDirection {
+  RECEIPT
+  PAYMENT
+}\nenum PaymentStatus {
   UNPAID
   PARTIAL
   PAID
@@ -71,6 +83,8 @@ model Tenant {
   journalEntries JournalEntry[]
   accountingRules AccountingRule[]
   financialMovements FinancialMovement[]
+  cashAccounts CashAccount[]
+  cashTransactions CashTransaction[]
   @@index([createdAt])
 }
 model User {
@@ -215,6 +229,8 @@ model Account {
   journalLines JournalLine[]
   accountingRuleLines AccountingRuleLine[]
   financialMovementLines FinancialMovementLine[]
+  cashAccounts CashAccount[] @relation("CashAccountLedger")
+  cashTransactionCounterLines CashTransaction[] @relation("CashCounterAccount")
   @@unique([tenantId, code])
 }
 model Contact {
@@ -224,7 +240,14 @@ model Contact {
   code String
   name String
   phone String?
+  email String?
+  address String?
+  taxNumber String?
+  contactType ContactType @default(BOTH)
+  active Boolean @default(true)
+  cashTransactions CashTransaction[]
   @@unique([tenantId, code])
+  @@index([tenantId, name])
 }
 model AuditLog {
   id String @id @default(cuid())
@@ -260,7 +283,7 @@ model JournalLine {
   journalEntryId String
   journalEntry JournalEntry @relation(fields: [journalEntryId], references: [id], onDelete: Cascade)
   accountId String
-  account Account @relation("CashAccountLedger", fields: [accountId], references: [id], onDelete: Restrict)
+  account Account @relation(fields: [accountId], references: [id], onDelete: Restrict)
   description String?
   debit Decimal @default(0) @db.Decimal(14,2)
   credit Decimal @default(0) @db.Decimal(14,2)
@@ -343,7 +366,7 @@ model CashAccount {
   name String
   type CashAccountType
   accountId String
-  account Account @relation(fields: [accountId], references: [id], onDelete: Restrict)
+  account Account @relation("CashAccountLedger", fields: [accountId], references: [id], onDelete: Restrict)
   bankName String?
   accountNumber String?
   openingBalance Decimal @default(0) @db.Decimal(14,2)
