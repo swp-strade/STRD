@@ -39,7 +39,7 @@ enum MovementType {
   ADJUSTMENT
   TRANSFER
 }
-enum PaymentStatus {
+enum ContactType {\n  CUSTOMER\n  SUPPLIER\n  BOTH\n}\nenum CashAccountType {\n  CASH\n  BANK\n}\nenum CashDirection {\n  RECEIPT\n  PAYMENT\n}\nenum PaymentStatus {
   UNPAID
   PARTIAL
   PAID
@@ -333,4 +333,49 @@ model FinancialMovementLine {
   description String?
   @@index([movementId])
   @@index([accountId])
+}
+
+
+model CashAccount {
+  id String @id @default(cuid())
+  tenantId String
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  name String
+  type CashAccountType
+  accountId String
+  account Account @relation(fields: [accountId], references: [id], onDelete: Restrict)
+  bankName String?
+  accountNumber String?
+  openingBalance Decimal @default(0) @db.Decimal(14,2)
+  active Boolean @default(true)
+  transactions CashTransaction[]
+  createdAt DateTime @default(now())
+  @@unique([tenantId, name])
+  @@index([tenantId, active])
+}
+
+model CashTransaction {
+  id String @id @default(cuid())
+  tenantId String
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  cashAccountId String
+  cashAccount CashAccount @relation(fields: [cashAccountId], references: [id], onDelete: Restrict)
+  counterAccountId String
+  counterAccount Account @relation(fields: [counterAccountId], references: [id], onDelete: Restrict)
+  contactId String?
+  contact Contact? @relation(fields: [contactId], references: [id], onDelete: SetNull)
+  direction CashDirection
+  movementNumber String
+  movementDate DateTime @db.Date
+  dueDate DateTime? @db.Date
+  checkNumber String?
+  amount Decimal @db.Decimal(14,2)
+  description String
+  journalEntryId String
+  createdBy String
+  userName String
+  createdAt DateTime @default(now())
+  @@unique([tenantId, movementNumber])
+  @@index([tenantId, movementDate])
+  @@index([cashAccountId, movementDate])
 }
