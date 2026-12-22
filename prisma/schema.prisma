@@ -309,6 +309,7 @@ model FinancialMovement {
   dueDate DateTime? @db.Date
   checkNumber String?
   userId String
+  userName String
   journalEntryId String?
   sourceType String?
   sourceId String?
