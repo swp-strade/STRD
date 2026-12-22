@@ -2,14 +2,10 @@ import Link from "next/link";
 import {getSession} from "@/lib/session";
 import {redirect} from "next/navigation";
 import {db} from "@/lib/db";
-import GoogleDriveExport from "@/components/google-drive-export";
+import SettingsManager from "@/components/settings-manager";
 export default async function Settings(){
  const s=await getSession();if(!s)redirect("/login");
- const t=await db.tenant.findUnique({where:{id:s.tenantId},select:{name:true,slug:true,businessType:true,phone:true,address:true,commercialRegister:true,taxNumber:true,logoUrl:true,vatRate:true,industrialProfitRate:true}});
- return <main className="p-4 max-w-3xl mx-auto">
-  <header className="flex justify-between mb-4"><h1 className="text-xl font-bold">بيانات الشركة</h1><Link href="/" className="border rounded px-3 py-2">الرئيسية</Link></header>
-  <div className="bg-white border rounded-xl p-4 grid grid-cols-2 gap-4">{Object.entries(t??{}).map(([k,v])=><div key={k}><small className="text-slate-500">{k}</small><p className="font-semibold break-words">{String(v??"—")}</p></div>)}</div>
-  {s.role==="OWNER" && <GoogleDriveExport/>}
-  <p className="text-xs text-slate-500 mt-3">ملف Excel على Drive نسخة بيانات قابلة للتدقيق والتبادل؛ عمليات البيع والمخزون تظل في قاعدة التشغيل السحابية لضمان سلامة التزامن.</p>
- </main>;
+ const t=await db.tenant.findUnique({where:{id:s.tenantId},select:{name:true,phone:true,address:true,commercialRegister:true,taxNumber:true,logoUrl:true,vatRate:true,industrialProfitRate:true}});
+ if(!t)redirect("/login");
+ return <main className="min-h-screen p-4 md:p-7"><div className="mx-auto max-w-5xl"><header className="mb-6 flex items-center justify-between"><div><p className="text-xs font-bold tracking-widest text-teal-700">SWP-STRADE / CONFIGURATION</p><h1 className="mt-1 text-2xl font-black">إعدادات الشركة</h1><p className="mt-1 text-sm text-slate-500">إدارة بيانات المنشأة والهوية والضرائب وأمان الحساب.</p></div><Link href="/" className="rounded-lg border bg-white px-4 py-2 font-semibold">الرئيسية</Link></header><SettingsManager company={{...t,vatRate:Number(t.vatRate),industrialProfitRate:Number(t.industrialProfitRate)}}/></div></main>;
 }
