@@ -260,7 +260,7 @@ model JournalLine {
   journalEntryId String
   journalEntry JournalEntry @relation(fields: [journalEntryId], references: [id], onDelete: Cascade)
   accountId String
-  account Account @relation(fields: [accountId], references: [id], onDelete: Restrict)
+  account Account @relation("CashAccountLedger", fields: [accountId], references: [id], onDelete: Restrict)
   description String?
   debit Decimal @default(0) @db.Decimal(14,2)
   credit Decimal @default(0) @db.Decimal(14,2)
@@ -361,7 +361,7 @@ model CashTransaction {
   cashAccountId String
   cashAccount CashAccount @relation(fields: [cashAccountId], references: [id], onDelete: Restrict)
   counterAccountId String
-  counterAccount Account @relation(fields: [counterAccountId], references: [id], onDelete: Restrict)
+  counterAccount Account @relation("CashCounterAccount", fields: [counterAccountId], references: [id], onDelete: Restrict)
   contactId String?
   contact Contact? @relation(fields: [contactId], references: [id], onDelete: SetNull)
   direction CashDirection
