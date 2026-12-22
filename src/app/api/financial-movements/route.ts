@@ -4,13 +4,18 @@ import { z } from "zod";
 import { db } from "@/lib/db";
 import { requireTenant } from "@/lib/tenant";
 
+const dateOnly = z.string().regex(/^\d{4}-\d{2}-\d{2}$/).refine(value => {
+  const date = new Date(value + "T00:00:00.000Z");
+  return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value;
+}, "INVALID_DATE");
+
 const schema = z.object({
   ruleKey: z.string().min(2),
   movementName: z.string().min(2).max(160),
   movementNumber: z.string().min(1).max(100),
-  movementDate: z.string().regex(/^\\d{4}-\\d{2}-\\d{2}$/),
+  movementDate: dateOnly,
   description: z.string().min(2).max(500),
-  dueDate: z.string().regex(/^\\d{4}-\\d{2}-\\d{2}$/).nullable().optional(),
+  dueDate: dateOnly.nullable().optional(),
   checkNumber: z.string().max(100).nullable().optional(),
   values: z.record(z.string(), z.number().nonnegative()),
   sourceType: z.string().max(80).optional(),
@@ -23,6 +28,12 @@ export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
   const from = searchParams.get("from");
   const to = searchParams.get("to");
+  const dateQuery = z.object({ from: dateOnly.optional(), to: dateOnly.optional() }).safeParse({
+    ...(from ? { from } : {}),
+    ...(to ? { to } : {}),
+  });
+  if (!dateQuery.success) return NextResponse.json({ error: "INVALID_DATE_FILTER" }, { status: 400 });
+  if (from && to && from > to) return NextResponse.json({ error: "INVALID_DATE_RANGE" }, { status: 400 });
   const rows = await db.financialMovement.findMany({
     where: {
       tenantId: auth.user.tenantId,

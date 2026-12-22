@@ -6,3 +6,165 @@
 body { margin: 0; background: #f3f6f8; color: #152238; font-family: Arial, Tahoma, sans-serif; font-size: 13px; }
 button,input,select { font: inherit; }
 button { cursor: pointer; }
+
+/* SWP unified controls and dashboard visual system */
+:root { --swp-ink:#14263d; --swp-teal:#0f766e; --swp-line:#dce4eb; --swp-shadow:0 8px 24px rgba(20,38,61,.07); }
+button, a { -webkit-tap-highlight-color: transparent; }
+button { transition:background-color .16s ease,border-color .16s ease,box-shadow .16s ease,transform .16s ease; }
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible { outline:3px solid rgba(13,148,136,.28); outline-offset:2px; }
+button:disabled { cursor:not-allowed; opacity:.48; }
+.swp-dashboard { background:radial-gradient(ellipse at top right,#e4f2f1 0,transparent 34%),#f4f7fa; }
+.swp-dashboard-header { background:linear-gradient(115deg,#10243a 0%,#183a52 65%,#0f766e 130%); color:white; box-shadow:0 8px 24px rgba(16,36,58,.14); }
+.swp-logo { display:grid; place-items:center; width:48px; height:48px; border-radius:14px; background:#0f766e; color:white; font-weight:900; letter-spacing:.08em; }
+.swp-stat { min-height:100px; display:flex; flex-direction:column; justify-content:space-between; gap:12px; border:1px solid #e1e8ef; border-radius:18px; background:rgba(255,255,255,.94); padding:17px 18px; box-shadow:0 3px 12px rgba(20,38,61,.035); }
+.swp-stat span { color:#718096; font-size:12px; font-weight:700; }
+.swp-stat strong { color:#15283e; font-size:clamp(18px,2vw,25px); font-weight:900; font-variant-numeric:tabular-nums; }
+.swp-action { position:relative; display:flex; min-height:210px; flex-direction:column; justify-content:space-between; overflow:hidden; border:1px solid #dfe7ed; border-radius:20px; background:white; padding:20px; color:#172b42; text-decoration:none; box-shadow:0 5px 18px rgba(20,38,61,.045); transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease; }
+.swp-action:hover { transform:translateY(-3px); border-color:#a8c8c9; box-shadow:0 14px 30px rgba(20,38,61,.10); }
+.swp-action:active { transform:translateY(-1px) scale(.99); }
+.swp-action-icon { display:grid; width:52px; height:52px; place-items:center; border-radius:16px; background:#edf3f6; color:#18364e; font-size:26px; font-weight:900; }
+.swp-action-no { color:#9aa8b5; font-size:12px; font-weight:900; letter-spacing:.14em; }
+.swp-action h3 { font-size:20px; font-weight:900; }
+.swp-action p { margin-top:7px; min-height:38px; color:#718096; font-size:12px; line-height:1.8; }
+.swp-action-footer { display:flex; align-items:center; justify-content:space-between; margin-top:18px; border-top:1px solid #edf1f4; padding-top:13px; color:#476176; font-size:12px; font-weight:800; }
+.swp-action-footer span:last-child { font-size:18px; }
+.swp-action-teal .swp-action-icon { background:#e1f4f1;color:#0f766e; }
+.swp-action-blue .swp-action-icon { background:#e8f0fb;color:#315e9b; }
+.swp-action-violet .swp-action-icon { background:#f0ebfb;color:#684da0; }
+.swp-action-amber .swp-action-icon { background:#fff4df;color:#a66b10; }
+.swp-action-green .swp-action-icon { background:#e8f5e9;color:#397b46; }
+.swp-action-rose .swp-action-icon { background:#fcecf0;color:#a64d68; }
+@media (max-width:640px) { .swp-action { min-height:185px; padding:16px; } .swp-action h3 { font-size:18px; } }
+
+.swp-nav-button { display:inline-flex; align-items:center; justify-content:center; min-height:42px; border:1px solid #d7e1e8; border-radius:11px; background:#fff; padding:0 16px; color:#18364e; font-size:13px; font-weight:800; box-shadow:0 2px 6px rgba(20,38,61,.04); }
+.swp-nav-button:hover { border-color:#0f766e; background:#f0faf8; }
+button[class*="rounded-lg"] { min-height:36px; font-weight:700; }
+button[class*="bg-brand"],button[class*="bg-[#10243a]"] { box-shadow:0 3px 8px rgba(16,36,58,.12); }
+button[class*="bg-brand"]:hover,button[class*="bg-[#10243a]"]:hover { filter:brightness(1.08); }
+
+/* Premium compact SWP visual language */
+:root{--swp-navy:#101d36;--swp-blue:#2457d6;--swp-cyan:#06b6d4;--swp-violet:#7357e8;--swp-mint:#0fae91;--swp-gold:#e5a52c;--swp-rose:#e35b83;--swp-bg:#edf2f8;--swp-card:#fff;--swp-border:#d8e1ee}
+body{background:linear-gradient(135deg,#f3f6fb 0%,#eaf0f8 52%,#f5f2ff 100%);color:#14233d;font-size:12px}
+.swp-dashboard{background:radial-gradient(ellipse at 90% 0%,rgba(6,182,212,.16),transparent 32%),radial-gradient(ellipse at 0% 25%,rgba(115,87,232,.10),transparent 30%),#eef3fa}
+.swp-dashboard-header{background:linear-gradient(112deg,#101d36 0%,#173d68 52%,#087f8c 100%);box-shadow:0 8px 28px rgba(16,29,54,.18)}
+.swp-stat{min-height:76px;gap:6px;padding:11px 14px;border-radius:13px;border-color:#dbe4f0;box-shadow:0 4px 14px rgba(26,47,84,.045)}
+.swp-stat strong{font-size:clamp(17px,1.7vw,22px)}
+.swp-action{min-height:154px;padding:14px;border-radius:15px;border-color:#dbe4f0;box-shadow:0 5px 16px rgba(27,47,82,.055)}
+.swp-action:hover{border-color:#79b8d0;box-shadow:0 12px 25px rgba(29,66,115,.13)}
+.swp-action-icon{width:42px;height:42px;border-radius:13px;font-size:22px}
+.swp-action h3{font-size:17px}
+.swp-action p{margin-top:4px;min-height:30px;line-height:1.55;font-size:11px}
+.swp-action-footer{margin-top:10px;padding-top:8px}
+.swp-action-navy .swp-action-icon{background:#e9edff;color:#3c50c8}
+.swp-action-teal .swp-action-icon{background:#dcfaf3;color:#07876f}
+.swp-action-blue .swp-action-icon{background:#e2efff;color:#2861c5}
+.swp-action-violet .swp-action-icon{background:#eee8ff;color:#7049d5}
+.swp-action-slate .swp-action-icon{background:#e9eef5;color:#3b526f}
+.swp-action-amber .swp-action-icon{background:#fff3d9;color:#a86c05}
+.swp-action-green .swp-action-icon{background:#def8e9;color:#13824a}
+.swp-action-rose .swp-action-icon{background:#ffe7ef;color:#c03d69}
+main.min-h-screen:not(.swp-dashboard){padding-top:10px!important;padding-bottom:14px!important}
+main.min-h-screen>div.mx-auto{padding-top:0!important}
+main.min-h-screen header{margin-bottom:12px!important}
+main.min-h-screen header h1{font-size:clamp(20px,2vw,26px)!important;line-height:1.2}
+main.min-h-screen header p{line-height:1.4}
+main.min-h-screen .rounded-2xl{border-radius:13px}
+main.min-h-screen .p-7{padding:14px}
+main.min-h-screen .p-6{padding:12px}
+main.min-h-screen .p-5{padding:11px}
+main.min-h-screen .p-4{padding:10px}
+main.min-h-screen .mb-6{margin-bottom:12px}
+main.min-h-screen .mb-5{margin-bottom:10px}
+main.min-h-screen .mb-4{margin-bottom:8px}
+main.min-h-screen .mt-6{margin-top:12px}
+main.min-h-screen .gap-5{gap:10px}
+main.min-h-screen .gap-4{gap:8px}
+main.min-h-screen .gap-3{gap:7px}
+main.min-h-screen input:not([type=checkbox]):not([type=radio]),main.min-h-screen select,main.min-h-screen textarea{min-height:34px;padding:6px 9px;border-radius:8px;border-color:#d4deeb;background:#fff;font-size:12px}
+main.min-h-screen button,.swp-nav-button{min-height:33px;border-radius:8px;padding:6px 12px;font-size:12px;font-weight:800}
+main.min-h-screen button[class*=bg-]{box-shadow:0 3px 9px rgba(28,54,100,.12)}
+main.min-h-screen table{font-size:11px}
+main.min-h-screen th,main.min-h-screen td{padding:7px 9px}
+main.min-h-screen .shadow-sm{box-shadow:0 4px 15px rgba(30,50,86,.055)}
+.swp-screen-title{color:#14233d;font-weight:950;letter-spacing:-.02em}
+@media(max-width:640px){.swp-action{min-height:135px;padding:11px}.swp-action-icon{width:36px;height:36px}main.min-h-screen header{align-items:flex-start;gap:8px}}
+@media print{body{background:#fff!important}.print\:hidden{display:none!important}}
+
+/* Dense dashboard rhythm and high-contrast action hierarchy */
+.swp-dashboard section{padding-top:16px!important;padding-bottom:18px!important}
+.swp-dashboard section>div:first-child{margin-bottom:12px!important}
+.swp-dashboard .grid{gap:10px}
+.swp-dashboard .swp-stat:nth-child(1){border-top:3px solid #3b5bdb}
+.swp-dashboard .swp-stat:nth-child(2){border-top:3px solid #0ea5a4}
+.swp-dashboard .swp-stat:nth-child(3){border-top:3px solid #8b5cf6}
+.swp-dashboard .swp-stat:nth-child(4){border-top:3px solid #e5a52c}
+.swp-action{background:linear-gradient(145deg,#fff 0%,#fbfdff 100%)}
+.swp-action:before{content:"";position:absolute;inset-inline-end:0;top:0;width:4px;height:100%;background:linear-gradient(180deg,#06b6d4,#7357e8);opacity:.75}
+main.min-h-screen section.bg-white,main.min-h-screen form.bg-white{border-color:#dbe4f0;box-shadow:0 5px 18px rgba(24,47,83,.055)}
+main.min-h-screen button:not(:disabled){transition:transform .15s ease,filter .15s ease,box-shadow .15s ease}
+main.min-h-screen button:not(:disabled):active{transform:translateY(1px) scale(.985)}
+main.min-h-screen button[class*=bg-]:not(:disabled){background-image:linear-gradient(110deg,rgba(255,255,255,.08),rgba(255,255,255,0))}
+main.min-h-screen table thead{background:linear-gradient(90deg,#edf3fc,#f5f2ff)}
+main.min-h-screen tbody tr:hover{background:#f6f9ff}
+main.min-h-screen input:focus,main.min-h-screen select:focus,main.min-h-screen textarea:focus{border-color:#4f83df;box-shadow:0 0 0 3px rgba(59,130,246,.12);outline:none}
+@media(min-width:1024px){main.min-h-screen .max-w-7xl{max-width:1540px}}
+
+
+/* SWP ERP compact professional controls */
+.swp-action{
+  min-height:104px;
+  padding:10px 12px;
+  border-radius:11px;
+  box-shadow:0 2px 8px rgba(18,38,70,.045);
+}
+.swp-action:hover{transform:translateY(-1px);box-shadow:0 6px 14px rgba(18,38,70,.09)}
+.swp-action-icon{width:30px;height:30px;border-radius:9px;font-size:16px}
+.swp-action h3{font-size:13px;line-height:1.35}
+.swp-action p{font-size:10px;line-height:1.4;min-height:0;margin-top:2px}
+.swp-action-footer{margin-top:6px;padding-top:5px;font-size:10px}
+.swp-action-footer span:last-child{font-size:13px}
+.swp-dashboard section{padding-top:10px!important;padding-bottom:12px!important}
+.swp-dashboard section>div:first-child{margin-bottom:8px!important}
+.swp-dashboard .grid{gap:7px}
+.swp-stat{min-height:58px;padding:8px 10px;border-radius:9px;gap:3px}
+.swp-stat span{font-size:10px}
+.swp-stat strong{font-size:16px}
+.swp-dashboard-header .mx-auto{padding-top:9px;padding-bottom:9px}
+.swp-logo{width:34px;height:34px;border-radius:9px;font-size:12px}
+.swp-dashboard h1{font-size:21px!important}
+.swp-dashboard h2{font-size:14px!important}
+.swp-dashboard .rounded-full{padding:5px 9px!important}
+main.min-h-screen button,.swp-nav-button{
+  min-height:27px;
+  border-radius:6px;
+  padding:3px 8px;
+  font-size:11px;
+  line-height:1.25;
+  box-shadow:0 1px 3px rgba(20,38,61,.06);
+}
+main.min-h-screen button[class*=rounded-lg]{min-height:27px}
+main.min-h-screen input:not([type=checkbox]):not([type=radio]),
+main.min-h-screen select,main.min-h-screen textarea{
+  min-height:29px;padding:4px 7px;font-size:11px;border-radius:6px
+}
+main.min-h-screen th,main.min-h-screen td{padding:5px 7px}
+main.min-h-screen .p-7{padding:11px}
+main.min-h-screen .p-6{padding:10px}
+main.min-h-screen .p-5{padding:9px}
+main.min-h-screen .p-4{padding:8px}
+main.min-h-screen .gap-5{gap:8px}
+main.min-h-screen .gap-4{gap:7px}
+main.min-h-screen .gap-3{gap:6px}
+main.min-h-screen .mb-6{margin-bottom:9px}
+main.min-h-screen .mb-5{margin-bottom:8px}
+main.min-h-screen .mb-4{margin-bottom:7px}
+main.min-h-screen header{margin-bottom:9px!important}
+@media(max-width:640px){
+ .swp-action{min-height:92px;padding:8px}
+ .swp-action-icon{width:27px;height:27px;font-size:14px}
+ .swp-action h3{font-size:12px}
+ .swp-action p{font-size:9px}
+}
+/* Keep touch POS targets comfortably tappable */
+[data-pos-mode="touch"] button,.pos-touch button{min-height:40px;padding:7px 10px;font-size:12px}
+@media print{.swp-action{box-shadow:none}}

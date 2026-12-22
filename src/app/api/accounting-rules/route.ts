@@ -24,7 +24,12 @@ export async function GET() {
   if ("error" in auth) return auth.error;
   const data = await db.accountingRule.findMany({
     where: { tenantId: auth.user.tenantId },
-    include: { lines: { include: { account: { select: { id: true, code: true, name: true, nature: true } } }, orderBy: { sortOrder: "asc" } },
+    include: {
+      lines: {
+        include: { account: { select: { id: true, code: true, name: true, nature: true } } },
+        orderBy: { sortOrder: "asc" },
+      },
+    },
     orderBy: [{ screenName: "asc" }, { name: "asc" }],
   });
   return NextResponse.json({ data });
