@@ -104,11 +104,12 @@ export async function exportTenantWorkbook(tenantId: string) {
   workbook.created = new Date();
   workbook.modified = new Date();
   addSheet(workbook, "بيانات الشركة", [{ header: "الحقل", key: "field" }, { header: "القيمة", key: "value" }], [
-    { field: "اسم الشركة", value: tenant.name }, { field: "معرف الشركة", value: tenant.slug },
-    { field: "النشاط", value: tenant.businessType }, { field: "الهاتف", value: tenant.phone },
-    { field: "العنوان", value: tenant.address }, { field: "السجل التجاري", value: tenant.commercialRegister },
-    { field: "البطاقة الضريبية", value: tenant.taxNumber }, { field: "العملة", value: tenant.currency },
-    { field: "ضريبة القيمة المضافة %", value: Number(tenant.vatRate) }, { field: "ضريبة الأرباح %", value: Number(tenant.industrialProfitRate) },
+    { field: "اسم الشركة", value: tenant.name }, { field: "اسم قاعدة البيانات", value: tenant.slug },
+    { field: "معرف الشركة", value: tenant.slug }, { field: "النشاط", value: tenant.businessType },
+    { field: "الهاتف", value: tenant.phone }, { field: "العنوان", value: tenant.address },
+    { field: "السجل التجاري", value: tenant.commercialRegister }, { field: "البطاقة الضريبية", value: tenant.taxNumber },
+    { field: "العملة", value: tenant.currency }, { field: "ضريبة القيمة المضافة %", value: Number(tenant.vatRate) },
+    { field: "ضريبة الأرباح %", value: Number(tenant.industrialProfitRate) },
   ]);
   addSheet(workbook, "المستخدمون", [{ header: "المعرف", key: "id" }, { header: "الاسم", key: "name" }, { header: "اسم الدخول", key: "username" }, { header: "الدور", key: "role" }, { header: "نشط", key: "active" }, { header: "تاريخ الإنشاء", key: "createdAt" }], users.map(x => ({ ...x, createdAt: x.createdAt.toISOString() })));
   addSheet(workbook, "الأصناف", [{ header: "المعرف", key: "id" }, { header: "الكود", key: "code" }, { header: "الباركود", key: "barcode" }, { header: "الصنف", key: "name" }, { header: "الوحدة", key: "unit" }, { header: "الاستخدام", key: "usage" }, { header: "سعر البيع", key: "salePrice" }, { header: "سعر الشراء", key: "purchasePrice" }, { header: "نشط", key: "active" }], products.map(x => ({ ...x, salePrice: Number(x.salePrice), purchasePrice: Number(x.purchasePrice) })));
@@ -125,6 +126,7 @@ export async function exportTenantWorkbook(tenantId: string) {
 
   const safeSlug = tenant.slug.replace(/[^a-z0-9-]/g, "-");
   const folderId = await findOrCreateFolder(`SWP-STRADE - ${safeSlug}`, process.env.GOOGLE_DRIVE_PARENT_FOLDER_ID, token);
-  const fileId = await uploadWorkbook(`SWP-STRADE-${safeSlug}.xlsx`, folderId, Buffer.from(await workbook.xlsx.writeBuffer()), token);
-  return { fileId, folderId, fileName: `SWP-STRADE-${safeSlug}.xlsx`, sheets: workbook.worksheets.length, exportedAt: new Date().toISOString() };
+  const fileName = `${safeSlug}.xlsx`;
+  const fileId = await uploadWorkbook(fileName, folderId, Buffer.from(await workbook.xlsx.writeBuffer()), token);
+  return { fileId, folderId, fileName, databaseName: safeSlug, sheets: workbook.worksheets.length, exportedAt: new Date().toISOString() };
 }
