@@ -163,6 +163,7 @@ model SaleLine {
   quantity Decimal @db.Decimal(16,3)
   unitPrice Decimal @db.Decimal(14,2)
   lineTotal Decimal @db.Decimal(14,2)
+  unitCost Decimal? @db.Decimal(14,4)
 }
 model Purchase {
   id String @id @default(cuid())
