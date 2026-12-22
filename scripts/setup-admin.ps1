@@ -1,88 +1,43 @@
 [CmdletBinding()]
 param()
-
 $ErrorActionPreference = "Stop"
-
-Write-Host ""
-Write-Host "==========================================" -ForegroundColor DarkCyan
-Write-Host " SWP-STRADE | Initial Company & Admin Setup" -ForegroundColor Cyan
-Write-Host "==========================================" -ForegroundColor DarkCyan
-Write-Host ""
-
-if (-not (Test-Path ".env")) {
-    Write-Host "ملف .env غير موجود. انسخ .env.example إلى .env وأدخل DATABASE_URL أولاً." -ForegroundColor Red
-    exit 1
-}
-
-if (-not (Test-Path "node_modules")) {
-    Write-Host "يتم تثبيت حزم المشروع..." -ForegroundColor Yellow
-    npm install
-    if ($LASTEXITCODE -ne 0) { throw "فشل npm install" }
-}
-
-$tenantName = Read-Host "اسم الشركة"
-$tenantSlug = Read-Host "رمز الشركة للدخول (English letters/numbers/hyphen)"
-$ownerName = Read-Host "اسم مدير النظام"
-$ownerUsername = Read-Host "اسم دخول المدير"
-
-if ([string]::IsNullOrWhiteSpace($tenantName) -or
-    [string]::IsNullOrWhiteSpace($tenantSlug) -or
-    $tenantSlug -notmatch '^[a-z0-9-]{3,80}$' -or
-    [string]::IsNullOrWhiteSpace($ownerName) -or
-    [string]::IsNullOrWhiteSpace($ownerUsername)) {
-    throw "البيانات غير صحيحة. رمز الشركة يجب أن يكون 3 أحرف على الأقل وبالإنجليزية."
-}
-
-$businessType = Read-Host "نوع النشاط: PHARMACY / RESTAURANT / CAFE / SUPERMARKET (Enter = SUPERMARKET)"
-if ([string]::IsNullOrWhiteSpace($businessType)) { $businessType = "SUPERMARKET" }
-$businessType = $businessType.ToUpperInvariant()
-if (@("PHARMACY","RESTAURANT","CAFE","SUPERMARKET") -notcontains $businessType) {
-    throw "نوع النشاط غير معتمد."
-}
-
-$securePassword = Read-Host "كلمة مرور المدير (12 حرفاً على الأقل)" -AsSecureString
-$confirmPassword = Read-Host "أعد كتابة كلمة المرور للتأكيد" -AsSecureString
-$ptr1 = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($securePassword)
-$ptr2 = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($confirmPassword)
+$ptr1 = [IntPtr]::Zero; $ptr2 = [IntPtr]::Zero
+$securePassword = $null; $confirmPassword = $null
+$plainPassword = $null; $confirmPlain = $null
 try {
-    $plainPassword = [Runtime.InteropServices.Marshal]::PtrToStringBSTR($ptr1)
-    $confirmPlain = [Runtime.InteropServices.Marshal]::PtrToStringBSTR($ptr2)
-    if ($plainPassword.Length -lt 12) { throw "كلمة المرور يجب ألا تقل عن 12 حرفاً." }
-    if ($plainPassword -cne $confirmPlain) { throw "كلمتا المرور غير متطابقتين." }
-
-    $env:SEED_TENANT_NAME = $tenantName
-    $env:SEED_TENANT_SLUG = $tenantSlug
-    $env:SEED_OWNER_NAME = $ownerName
-    $env:SEED_OWNER_USERNAME = $ownerUsername
-    $env:SEED_OWNER_PASSWORD = $plainPassword
-    $env:SEED_BUSINESS_TYPE = $businessType
-
-    Write-Host ""
-    Write-Host "جارٍ تجهيز جداول قاعدة البيانات..." -ForegroundColor Yellow
-    npx prisma db push
-    if ($LASTEXITCODE -ne 0) { throw "فشل تجهيز قاعدة البيانات" }
-
-    Write-Host "جارٍ إنشاء/تحديث الشركة وحساب المدير..." -ForegroundColor Yellow
-    npm run db:seed
-    if ($LASTEXITCODE -ne 0) { throw "فشل إنشاء الحساب. راجع اتصال قاعدة البيانات." }
-
-    Write-Host ""
-    Write-Host "تم إعداد حساب المدير بنجاح." -ForegroundColor Green
-    Write-Host "رمز الشركة: $tenantSlug"
-    Write-Host "اسم المستخدم: $ownerUsername"
-    Write-Host "كلمة المرور لا يتم عرضها أو حفظها في ملف." -ForegroundColor Green
+ Write-Host ""; Write-Host "SWP-STRADE | Database & Admin Setup" -ForegroundColor Cyan; Write-Host ""
+ if (-not (Test-Path ".env")) { throw "ملف .env غير موجود. انسخ .env.example واضبط DATABASE_URL و SESSION_SECRET." }
+ if (-not (Test-Path "node_modules")) { npm install; if ($LASTEXITCODE -ne 0) { throw "فشل npm install" } }
+ $tenantName = Read-Host "اسم المنشأة"
+ $databaseName = Read-Host "اسم قاعدة البيانات / معرف المنشأة (lowercase, numbers, hyphen)"
+ $ownerName = Read-Host "الاسم الظاهر لمدير النظام"
+ $ownerUsername = Read-Host "اسم مستخدم المدير"
+ if ([string]::IsNullOrWhiteSpace($tenantName) -or [string]::IsNullOrWhiteSpace($databaseName) -or $databaseName -notmatch '^[a-z0-9][a-z0-9-]{2,79}$' -or [string]::IsNullOrWhiteSpace($ownerName) -or [string]::IsNullOrWhiteSpace($ownerUsername) -or $ownerUsername.Length -gt 100) { throw "بيانات التأسيس غير صحيحة. معرف المنشأة 3-80 حرفاً إنجليزياً صغيراً أو أرقاماً أو شرطة." }
+ $businessType = Read-Host "نوع النشاط: PHARMACY / RESTAURANT / CAFE / SUPERMARKET (Enter = SUPERMARKET)"
+ if ([string]::IsNullOrWhiteSpace($businessType)) { $businessType = "SUPERMARKET" }; $businessType = $businessType.ToUpperInvariant()
+ if (@("PHARMACY","RESTAURANT","CAFE","SUPERMARKET") -notcontains $businessType) { throw "نوع النشاط غير معتمد." }
+ $securePassword = Read-Host "كلمة مرور المدير (12 حرفاً على الأقل)" -AsSecureString
+ $confirmPassword = Read-Host "أعد كتابة كلمة المرور" -AsSecureString
+ $ptr1 = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($securePassword); $ptr2 = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($confirmPassword)
+ $plainPassword = [Runtime.InteropServices.Marshal]::PtrToStringBSTR($ptr1); $confirmPlain = [Runtime.InteropServices.Marshal]::PtrToStringBSTR($ptr2)
+ if ($plainPassword.Length -lt 12) { throw "كلمة المرور يجب ألا تقل عن 12 حرفاً." }
+ if ($plainPassword -cne $confirmPlain) { throw "كلمتا المرور غير متطابقتين." }
+ $env:SEED_TENANT_NAME = $tenantName; $env:SEED_TENANT_SLUG = $databaseName
+ $env:SEED_OWNER_NAME = $ownerName; $env:SEED_OWNER_USERNAME = $ownerUsername
+ $env:SEED_OWNER_PASSWORD = $plainPassword; $env:SEED_BUSINESS_TYPE = $businessType
+ Write-Host "جارٍ تجهيز مخطط قاعدة التشغيل..." -ForegroundColor Yellow
+ npx prisma db push; if ($LASTEXITCODE -ne 0) { throw "فشل تجهيز قاعدة البيانات. تحقق من DATABASE_URL." }
+ Write-Host "جارٍ إنشاء المنشأة وحساب المدير..." -ForegroundColor Yellow
+ npm run db:seed; if ($LASTEXITCODE -ne 0) { throw "فشل إنشاء حساب المدير." }
+ Write-Host ""; Write-Host "تم إعداد حساب المدير." -ForegroundColor Green
+ Write-Host "اسم قاعدة البيانات للدخول: $databaseName"; Write-Host "اسم المستخدم: $ownerUsername"
+ Write-Host "كلمة المرور لا يتم عرضها أو حفظها في ملف." -ForegroundColor Green
+ Write-Host "تنبيه: هذا الاسم معرف للمنشأة داخل قاعدة PostgreSQL المشتركة الحالية وليس قاعدة SQL مستقلة."
 }
 finally {
-    $env:SEED_TENANT_NAME = $null
-    $env:SEED_TENANT_SLUG = $null
-    $env:SEED_OWNER_NAME = $null
-    $env:SEED_OWNER_USERNAME = $null
-    $env:SEED_OWNER_PASSWORD = $null
-    $env:SEED_BUSINESS_TYPE = $null
-    $plainPassword = $null
-    $confirmPlain = $null
-    [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($ptr1)
-    [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($ptr2)
-    $securePassword.Dispose()
-    $confirmPassword.Dispose()
+ foreach ($key in @("SEED_TENANT_NAME","SEED_TENANT_SLUG","SEED_OWNER_NAME","SEED_OWNER_USERNAME","SEED_OWNER_PASSWORD","SEED_BUSINESS_TYPE")) { Remove-Item "Env:$key" -ErrorAction SilentlyContinue }
+ $plainPassword = $null; $confirmPlain = $null
+ if ($ptr1 -ne [IntPtr]::Zero) { [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($ptr1) }
+ if ($ptr2 -ne [IntPtr]::Zero) { [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($ptr2) }
+ if ($securePassword) { $securePassword.Dispose() }; if ($confirmPassword) { $confirmPassword.Dispose() }
 }
