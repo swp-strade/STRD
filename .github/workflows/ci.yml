@@ -12,7 +12,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: npm
       - run: npm install
       - run: DATABASE_URL="postgresql://test:test@localhost:5432/test" npx prisma validate
       - run: npm run typecheck
