@@ -68,7 +68,7 @@ export async function POST(request: Request) {
           tenantId: auth.user.tenantId, movementDate: date, movementName: input.movementName,
           movementNumber: input.movementNumber, description: input.description,
           dueDate: input.dueDate ? new Date(input.dueDate + "T00:00:00.000Z") : null,
-          checkNumber: input.checkNumber || null, userId: auth.user.id,
+          checkNumber: input.checkNumber || null, userId: auth.user.id, userName: auth.user.name,
           sourceType: input.sourceType, sourceId: input.sourceId,
           lines: { create: rows.map(({ line, amount }) => ({
             accountId: line.accountId, accountCode: line.account.code, accountName: line.account.name,
