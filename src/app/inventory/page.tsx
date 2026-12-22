@@ -1,11 +1,10 @@
 import Link from "next/link";
-import { getSession } from "@/lib/session";
+import { requirePagePermission } from "@/lib/page-permissions";
 import { redirect } from "next/navigation";
 import { db } from "@/lib/db";
 
 export default async function Inventory() {
-  const session = await getSession();
-  if (!session) redirect("/login");
+  const session = await requirePagePermission("inventory");
 
   const rows = await db.stockBalance.findMany({
     where: { tenantId: session.tenantId },
