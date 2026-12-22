@@ -57,6 +57,8 @@ model Tenant {
   currency String @default("EGP")
   vatRate Decimal @default(0) @db.Decimal(7,4)
   industrialProfitRate Decimal @default(0) @db.Decimal(7,4)
+  uiSettings Json?
+  accountMappings Json?
   createdAt DateTime @default(now())
   users User[]
   products Product[]
