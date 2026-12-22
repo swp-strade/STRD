@@ -235,6 +235,7 @@ model Account {
   accountingRuleLines AccountingRuleLine[]
   financialMovementLines FinancialMovementLine[]
   cashAccounts CashAccount[] @relation("CashAccountLedger")
+  cashOpeningCounterAccounts CashAccount[] @relation("CashOpeningCounter")
   cashTransactionCounterLines CashTransaction[] @relation("CashCounterAccount")
   @@unique([tenantId, code])
 }
@@ -374,6 +375,8 @@ model CashAccount {
   type CashAccountType
   accountId String
   account Account @relation("CashAccountLedger", fields: [accountId], references: [id], onDelete: Restrict)
+  openingCounterAccountId String?
+  openingCounterAccount Account? @relation("CashOpeningCounter", fields: [openingCounterAccountId], references: [id], onDelete: Restrict)
   bankName String?
   accountNumber String?
   openingBalance Decimal @default(0) @db.Decimal(14,2)
