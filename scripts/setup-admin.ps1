@@ -58,6 +58,10 @@ try {
     $env:SEED_BUSINESS_TYPE = $businessType
 
     Write-Host ""
+    Write-Host "جارٍ تجهيز جداول قاعدة البيانات..." -ForegroundColor Yellow
+    npx prisma db push
+    if ($LASTEXITCODE -ne 0) { throw "فشل تجهيز قاعدة البيانات" }
+
     Write-Host "جارٍ إنشاء/تحديث الشركة وحساب المدير..." -ForegroundColor Yellow
     npm run db:seed
     if ($LASTEXITCODE -ne 0) { throw "فشل إنشاء الحساب. راجع اتصال قاعدة البيانات." }
