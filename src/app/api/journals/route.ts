@@ -70,7 +70,7 @@ export async function POST(request: Request) {
           movementName: "قيد يومية", movementNumber: number,
           description: input.description,
           dueDate: input.dueDate ? new Date(input.dueDate + "T00:00:00.000Z") : null,
-          checkNumber: input.checkNumber || null, userId: auth.user.id,
+          checkNumber: input.checkNumber || null, userId: auth.user.id, userName: auth.user.name,
           journalEntryId: entry.id, sourceType: "JOURNAL_ENTRY", sourceId: entry.id,
           lines: { create: input.lines.map(l => {
             const account = accountMap.get(l.accountId)!;
